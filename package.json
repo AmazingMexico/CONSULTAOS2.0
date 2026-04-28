@@ -1,0 +1,15 @@
+{
+  "name": "consulta-os",
+  "version": "1.0.0",
+  "description": "Consulta OS \u2014 Sistema Operativo Interno del Grupo",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

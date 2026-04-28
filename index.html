@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Consulta OS — Sistema Operativo del Grupo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Fraunces:ital,wght@0,300;0,600;0,900;1,300;1,600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+<aside id="sidebar">
+  <div class="sidebar-top">
+    <div class="os-logo">
+      <div class="os-logo-mark">C</div>
+      <div class="os-logo-text">
+        <span class="os-name">Consulta OS</span>
+        <span class="os-version">v1.0 · Internal</span>
+      </div>
+    </div>
+    <div class="sidebar-user">
+      <div class="user-avatar">FO</div>
+      <div class="user-info">
+        <div class="user-name">Fernanda Orozco</div>
+        <div class="user-role">CEO · Dirección General</div>
+      </div>
+      <div class="user-status"></div>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Principal</div>
+    <a class="nav-item active" data-view="dashboard" onclick="showView('dashboard',this)"><span class="nav-icon">⬛</span>Dashboard</a>
+    <a class="nav-item" data-view="projects" onclick="showView('projects',this)"><span class="nav-icon">🗂</span>Proyectos<span class="nav-badge">23</span></a>
+    <a class="nav-item" data-view="kanban" onclick="showView('kanban',this)"><span class="nav-icon">📋</span>Kanban PMO</a>
+    <a class="nav-item" data-view="matrix" onclick="showView('matrix',this)"><span class="nav-icon">⬡</span>Estructura Matricial</a>
+    <div class="nav-section-label">Knowledge Core</div>
+    <a class="nav-item" data-view="knowledge" onclick="showView('knowledge',this)"><span class="nav-icon">📚</span>Base de Conocimiento<span class="nav-badge new">12</span></a>
+    <a class="nav-item" data-view="methodology" onclick="showView('methodology',this)"><span class="nav-icon">🗺</span>Metodologías</a>
+    <div class="nav-section-label">People Engine</div>
+    <a class="nav-item" data-view="okrs" onclick="showView('okrs',this)"><span class="nav-icon">🎯</span>OKRs</a>
+    <a class="nav-item" data-view="team" onclick="showView('team',this)"><span class="nav-icon">👥</span>Equipo</a>
+    <a class="nav-item" data-view="incentives" onclick="showView('incentives',this)"><span class="nav-icon">💎</span>Incentivos</a>
+  </nav>
+  <div class="sidebar-bottom">
+    <div class="health-bar">
+      <div class="health-label"><span>Salud del sistema</span><span class="health-val">87%</span></div>
+      <div class="health-track"><div class="health-fill" style="width:87%"></div></div>
+    </div>
+  </div>
+</aside>
+<main id="main">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="burger-btn" onclick="toggleSidebar()">☰</button>
+      <div class="breadcrumb" id="breadcrumb">Dashboard</div>
+    </div>
+    <div class="topbar-right">
+      <div class="search-box"><span>🔍</span><input type="text" placeholder="Buscar proyectos, personas, docs…"/></div>
+      <div class="topbar-pill green">🟢 3 sprints activos</div>
+      <div class="notif-btn" onclick="toggleNotif()">🔔<span class="notif-dot"></span></div>
+      <div class="notif-panel hidden" id="notif-panel">
+        <div class="notif-header">Notificaciones</div>
+        <div class="notif-item unread"><div class="notif-icon">📋</div><div><strong>Torre Cima</strong><br/>Hito de estructura superado · hace 2h</div></div>
+        <div class="notif-item unread"><div class="notif-icon">💎</div><div><strong>Q2 OKR</strong><br/>Aldo cumplió KR de modelación · hace 4h</div></div>
+        <div class="notif-item"><div class="notif-icon">📚</div><div><strong>Knowledge Core</strong><br/>Nueva metodología publicada · ayer</div></div>
+        <div class="notif-item"><div class="notif-icon">👥</div><div><strong>Conterra</strong><br/>Gustavo solicitó recurso compartido · ayer</div></div>
+      </div>
+    </div>
+  </header>
+  <section class="view active" id="view-dashboard">
+    <div class="view-header">
+      <div><h1>Buenos días, Fernanda 👋</h1><p class="view-sub">Lunes, 27 de Abril 2026 · Vista ejecutiva del grupo</p></div>
+      <button class="btn-primary" onclick="showView('projects',document.querySelector('[data-view=projects]'))">+ Nuevo proyecto</button>
+    </div>
+    <div class="kpi-grid" id="kpi-grid"></div>
+    <div class="charts-row">
+      <div class="chart-card wide">
+        <div class="chart-header">
+          <span class="chart-title">Portafolio por unidad de negocio (MXN millones)</span>
+          <div class="chart-tabs">
+            <span class="ctab active" onclick="switchTab(this,'mes')">Mes</span>
+            <span class="ctab" onclick="switchTab(this,'trim')">Trimestre</span>
+            <span class="ctab" onclick="switchTab(this,'anio')">Año</span>
+          </div>
+        </div>
+        <div class="bar-chart" id="bar-chart"></div>
+        <div class="bar-labels" id="bar-labels"></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-header"><span class="chart-title">Avance OKRs Q2</span></div>
+        <div class="donut-wrap">
+          <svg viewBox="0 0 120 120" class="donut-svg">
+            <circle cx="60" cy="60" r="48" fill="none" stroke="rgba(15,25,60,0.08)" stroke-width="12"/>
+            <circle cx="60" cy="60" r="48" fill="none" stroke="#C9A84C" stroke-width="12"
+              stroke-dasharray="216 86" stroke-dashoffset="75" stroke-linecap="round" class="donut-arc"/>
+            <text x="60" y="56" text-anchor="middle" fill="var(--text)" font-family="Fraunces" font-size="20" font-weight="600">72%</text>
+            <text x="60" y="70" text-anchor="middle" fill="var(--text-dim)" font-family="Space Grotesk" font-size="8">completado</text>
+          </svg>
+        </div>
+        <div class="donut-legend">
+          <div class="dl-item"><span style="background:#C9A84C"></span>Completados (72%)</div>
+          <div class="dl-item"><span style="background:rgba(15,25,60,0.10)"></span>En progreso (28%)</div>
+        </div>
+      </div>
+    </div>
+    <div class="bottom-row">
+      <div class="activity-card"><div class="card-title">Actividad reciente</div><div id="activity-list"></div></div>
+      <div class="alerts-card">
+        <div class="card-title">Alertas del sistema</div>
+        <div class="alert-item red"><span class="alert-dot"></span><div><strong>Recompensas</strong> — Índice colaboradores: 2.0/5. Diseñar esquema urgente.</div></div>
+        <div class="alert-item orange"><span class="alert-dot"></span><div><strong>Conterra</strong> — Sin CRM activo. Operando en Excel.</div></div>
+        <div class="alert-item yellow"><span class="alert-dot"></span><div><strong>Knowledge Core</strong> — 3 metodologías clave sin documentar.</div></div>
+        <div class="alert-item green"><span class="alert-dot"></span><div><strong>Monday.com</strong> — Integración completada en 5/6 unidades.</div></div>
+        <div class="alert-item green"><span class="alert-dot"></span><div><strong>Reportes</strong> — Tiempo promedio bajó de 90 min a 14 min.</div></div>
+      </div>
+      <div class="upcoming-card"><div class="card-title">Próximos hitos</div><div id="milestone-list"></div></div>
+    </div>
+  </section>
+  <section class="view" id="view-projects">
+    <div class="view-header">
+      <div><h1>Proyectos</h1><p class="view-sub">23 proyectos activos en 6 unidades · gestión centralizada PMO</p></div>
+      <button class="btn-primary">+ Nuevo proyecto</button>
+    </div>
+    <div class="proj-filters" id="proj-filters"></div>
+    <div class="proj-table">
+      <div class="pt-header"><span>Proyecto</span><span>Unidad</span><span>Responsable PMO</span><span>Avance</span><span>Estado</span><span>TIR</span><span></span></div>
+      <div id="proj-rows"></div>
+    </div>
+  </section>
+  <section class="view" id="view-kanban">
+    <div class="view-header">
+      <div><h1>Kanban PMO</h1><p class="view-sub">Gestión visual · Scrum adaptado a proyectos inmobiliarios · arrastra las tarjetas entre columnas</p></div>
+      <button class="btn-primary" onclick="addTask()">+ Nueva tarea</button>
+    </div>
+    <div style="overflow-x:auto;overflow-y:visible;padding-bottom:12px;margin:0 -4px;padding-left:4px;padding-right:4px">
+      <div class="kanban-board" id="kanban-board"></div>
+    </div>
+  </section>
+  <section class="view" id="view-matrix">
+    <div class="view-header">
+      <div><h1>Estructura Matricial</h1><p class="view-sub">Eje vertical: unidades de negocio · Eje horizontal: gestión de proyectos PMO</p></div>
+    </div>
+    <div class="matrix-legend">
+      <span><span class="ml-dot ceo"></span>CEO / Managing Partner</span>
+      <span><span class="ml-dot director"></span>Director de Unidad</span>
+      <span><span class="ml-dot gerente"></span>Gerente / Analista</span>
+      <span><span class="ml-dot pmo"></span>Responsable PMO</span>
+    </div>
+    <div class="matrix-container" id="matrix-container"></div>
+    <div class="raci-section">
+      <div class="card-title" style="margin-bottom:16px">Matriz RACI — Procesos clave</div>
+      <div class="raci-table" id="raci-table"></div>
+    </div>
+  </section>
+  <section class="view" id="view-knowledge">
+    <div class="view-header">
+      <div><h1>Knowledge Core</h1><p class="view-sub">47 documentos · metodologías, casos y marcos de análisis del grupo</p></div>
+      <button class="btn-primary">+ Nuevo documento</button>
+    </div>
+    <div class="knowledge-grid" id="knowledge-grid"></div>
+  </section>
+  <section class="view" id="view-methodology">
+    <div class="view-header">
+      <div><h1>Metodología Consulta</h1><p class="view-sub">El proceso del grupo documentado · del predio al cierre exitoso</p></div>
+    </div>
+    <div class="method-flow" id="method-flow"></div>
+  </section>
+  <section class="view" id="view-okrs">
+    <div class="view-header">
+      <div><h1>OKRs Q2 2026</h1><p class="view-sub">Objetivos y resultados clave del grupo · Abril — Junio 2026</p></div>
+      <button class="btn-primary">+ Nuevo OKR</button>
+    </div>
+    <div class="okr-list" id="okr-list"></div>
+  </section>
+  <section class="view" id="view-team">
+    <div class="view-header">
+      <div><h1>Equipo</h1><p class="view-sub">34 colaboradores activos en 6 unidades · estructura matricial formalizada</p></div>
+    </div>
+    <div class="team-grid" id="team-grid"></div>
+  </section>
+  <section class="view" id="view-incentives">
+    <div class="view-header">
+      <div><h1>Sistema de Incentivos</h1><p class="view-sub">Esquema por proyecto y unidad · transparente y medible para todos los niveles</p></div>
+    </div>
+    <div id="incentives-layout"></div>
+  </section>
+</main>
+<div class="detail-overlay hidden" id="detail-overlay" onclick="closeDetail()"></div>
+<aside class="detail-panel hidden" id="detail-panel">
+  <div class="detail-header">
+    <button class="detail-close" onclick="closeDetail()">✕</button>
+    <div class="detail-title" id="detail-title"></div>
+  </div>
+  <div class="detail-body" id="detail-body"></div>
+</aside>
+<script src="app.js"></script>
+</body>
+</html>
